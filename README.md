@@ -7,7 +7,7 @@ Nothing here redistributes game or NVIDIA files. The tools patch your own instal
 | Problem | Fix | Status |
 |---|---|---|
 | Back to the Shop / Stone Age labs crash as soon as you press **Start**, even with nothing placed (e.g. Shop 1-1, anything with a Force Field Bridge) | [`tools/cm2_addon_vtable_fix.py`](tools/cm2_addon_vtable_fix.py): 8 one-byte patches in `addon01.dll` / `addon02.dll` ([write-up](docs/addon-crash.md)) | **Fixed**: root cause confirmed from a crash dump; Shop 1-1 runs past Start without crashing (Proton, PhysX 2.7.5.22 pinned) |
-| Experiments behave wrongly or can't be solved on modern PhysX | [`tools/pin_physx_2.7.5.22.py`](tools/pin_physx_2.7.5.22.py): gives the game the PhysX 2.7.5.22 core privately, without a system-wide downgrade (needs the [UnhobbleX](https://github.com/villevu/UnhobbleX) loader) ([notes](docs/physx.md)) | Loads and simulates; per-level correctness still being checked |
+| Experiments behave wrongly or can't be solved on modern PhysX | [`tools/pin_physx_2.7.5.22.py`](tools/pin_physx_2.7.5.22.py): gives the game the PhysX 2.7.5.22 core privately, without a system-wide downgrade (needs the [UnhobbleX](https://github.com/villevu/UnhobbleX) loader) ([notes](docs/physx.md)) | Back to the Shop 1-1 completes with the author's solution (with the add-on patch); other levels still to check |
 | Out of solve hints | Type `frogs` in-game ([all cheats](docs/cheats.md)) | Verified in the code |
 | Running on Linux / Proton | [notes](docs/linux-proton.md) | Works under Proton with DXVK |
 

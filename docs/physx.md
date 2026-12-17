@@ -19,7 +19,15 @@ Matching files from 9.09.1112: `NxCooking.dll` 2.7.5.22 (`36b97030…`) and `phy
 
 ## Which version is "right"?
 
-The [PCGamingWiki fix](https://www.pcgamingwiki.com/wiki/Crazy_Machines_2#Broken_physics) and a [Steam thread](https://steamcommunity.com/app/18400/discussions/0/350542145710699514/) say to install 9.09.1112. Other forum posts say the 9.13.1220 runtime shipped with the game works. Neither has been checked level by level, and some levels were broken in the Back to the Shop add-on whichever runtime was used. Treat 2.7.5.22 as the community default, not a verified answer.
+The [PCGamingWiki fix](https://www.pcgamingwiki.com/wiki/Crazy_Machines_2#Broken_physics) and a [Steam thread](https://steamcommunity.com/app/18400/discussions/0/350542145710699514/) say to install 9.09.1112. Other forum posts say the 9.13.1220 runtime shipped with the game works. Some players reported Back to the Shop levels broken with either runtime. Part of that was the add-on crash ([addon-crash.md](addon-crash.md)), not physics.
+
+Verified so far, with 2.7.5.22 pinned and the add-on patch applied:
+
+| Level | Result |
+|---|---|
+| Back to the Shop 1-1 | **Completes** with the author's solution (revealed with hints) |
+
+Other levels have not been checked yet.
 
 ## Pinning it privately
 
@@ -42,9 +50,9 @@ load ...\UnhobbleX_PhysX\v2.7.5\PhysXCooking.dll (pinned) -> ... (err 0)
 
 UnhobbleX's multithreading hooks don't recognise this core yet (`par: core is not a fluid build we know`), so it runs as stock single-threaded CPU PhysX. Support was requested in [villevu/UnhobbleX#4](https://github.com/villevu/UnhobbleX/issues/4).
 
-## Known broken experiments (from the forums, to re-check)
+## Reported broken experiments (from the forums, to re-check with 2.7.5.22)
 
-- **Back to the Shop 1-1**: with the current runtime the C4 blows the truck's wheels off; with 9.13.1220 nothing reaches the touch switch after the force field drops. (This lab also crashed on Start because of the bug in [addon-crash.md](addon-crash.md); with that patched it runs, and its physics can now be checked.)
+- ~~**Back to the Shop 1-1**~~: reported as the C4 blowing the truck's wheels off on current runtimes, and nothing reaching the touch switch on 9.13.1220. **Works with 2.7.5.22 plus the add-on patch** (see above).
 - **Back to the Shop 1-2**: the paddle wheel misses the second domino.
 - **Ageia Liquid Lab, objective 2**: the crankshaft never connects the pulleys.
 - **World Tour 1-4**: the wagon wheel stops dead instead of rolling down the second ramp.
