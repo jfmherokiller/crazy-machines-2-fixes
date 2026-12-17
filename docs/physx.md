@@ -26,6 +26,8 @@ Verified so far, with 2.7.5.22 pinned and the add-on patch applied:
 | Level | Result |
 |---|---|
 | Back to the Shop 1-1 | **Completes** with the author's solution (revealed with hints) |
+| Back to the Shop 1-2 | **Completes** |
+| Ageia Liquid Lab, objective 2 | **Completes**, but slowly: about 8 FPS (1% low 5, 127 ms frames) during the fluid simulation on an i7-14700F, all on the CPU |
 
 Other levels have not been checked yet.
 
@@ -48,12 +50,12 @@ NxGetCookingLib ver=0x02070500
 load ...\UnhobbleX_PhysX\v2.7.5\PhysXCooking.dll (pinned) -> ... (err 0)
 ```
 
-UnhobbleX's multithreading hooks don't recognise this core yet (`par: core is not a fluid build we know`), so it runs as stock single-threaded CPU PhysX. Support was requested in [villevu/UnhobbleX#4](https://github.com/villevu/UnhobbleX/issues/4).
+UnhobbleX's multithreading hooks don't recognise this core yet (`par: core is not a fluid build we know`), so it runs as stock single-threaded CPU PhysX. That hurts in the fluid labs: the Ageia Liquid Lab runs at about 8 FPS. Support was requested in [villevu/UnhobbleX#4](https://github.com/villevu/UnhobbleX/issues/4).
 
 ## Reported broken experiments (from the forums, to re-check with 2.7.5.22)
 
 - ~~**Back to the Shop 1-1**~~: reported as the C4 blowing the truck's wheels off on current runtimes, and nothing reaching the touch switch on 9.13.1220. **Works with 2.7.5.22 plus the add-on patch** (see above).
-- **Back to the Shop 1-2**: the paddle wheel misses the second domino.
-- **Ageia Liquid Lab, objective 2**: the crankshaft never connects the pulleys.
+- ~~**Back to the Shop 1-2**~~: the paddle wheel missed the second domino. **Works with 2.7.5.22.**
+- ~~**Ageia Liquid Lab, objective 2**~~: the crankshaft never connected the pulleys. **Works with 2.7.5.22.**
 - **World Tour 1-4**: the wagon wheel stops dead instead of rolling down the second ramp.
 - **World Tour 1-7**: barrels fall the wrong way.
