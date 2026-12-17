@@ -50,7 +50,9 @@ NxGetCookingLib ver=0x02070500
 load ...\UnhobbleX_PhysX\v2.7.5\PhysXCooking.dll (pinned) -> ... (err 0)
 ```
 
-UnhobbleX's multithreading hooks don't recognise this core yet (`par: core is not a fluid build we know`), so it runs as stock single-threaded CPU PhysX. That hurts in the fluid labs: the Ageia Liquid Lab runs at about 8 FPS. Support was requested in [villevu/UnhobbleX#4](https://github.com/villevu/UnhobbleX/issues/4).
+UnhobbleX 0.0.1 doesn't recognise this core (`par: core is not a fluid build we know`), so it runs as stock single-threaded CPU PhysX. The branch [`jfmherokiller/UnhobbleX@cm2-physx275`](https://github.com/jfmherokiller/UnhobbleX/tree/cm2-physx275) adds it ([villevu/UnhobbleX#4](https://github.com/villevu/UnhobbleX/issues/4)): an exact table CRC and SSE4.1 floor, and the particle collision on several threads, checked byte for byte against the serial result. In the Ageia Liquid Lab the physics thread drops from ~56% to ~15% busy.
+
+Most of the remaining 5–8 FPS under Proton was not physics at all: see [slow fluid labs under Proton](linux-proton.md#slow-fluid-labs-under-proton).
 
 ## Reported broken experiments (from the forums, to re-check with 2.7.5.22)
 

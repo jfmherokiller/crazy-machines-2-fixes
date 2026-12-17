@@ -7,8 +7,10 @@ Nothing here redistributes game or NVIDIA files. The tools patch your own instal
 | Problem | Fix | Status |
 |---|---|---|
 | Back to the Shop / Stone Age labs crash as soon as you press **Start**, even with nothing placed (e.g. Shop 1-1, anything with a Force Field Bridge) | [`tools/cm2_addon_vtable_fix.py`](tools/cm2_addon_vtable_fix.py): 8 one-byte patches in `addon01.dll` / `addon02.dll` ([write-up](docs/addon-crash.md)) | **Fixed**: root cause confirmed from a crash dump; Shop 1-1 runs past Start without crashing (Proton, PhysX 2.7.5.22 pinned) |
-| Experiments behave wrongly or can't be solved on modern PhysX | [`tools/pin_physx_2.7.5.22.py`](tools/pin_physx_2.7.5.22.py): gives the game the PhysX 2.7.5.22 core privately, without a system-wide downgrade (needs the [UnhobbleX](https://github.com/villevu/UnhobbleX) loader) ([notes](docs/physx.md)) | Verified: Back to the Shop 1-1 and 1-2, Ageia Liquid Lab objective 2 complete (fluid labs run slowly on the CPU, ~8 FPS) |
+| Experiments behave wrongly or can't be solved on modern PhysX | [`tools/pin_physx_2.7.5.22.py`](tools/pin_physx_2.7.5.22.py): gives the game the PhysX 2.7.5.22 core privately, without a system-wide downgrade (needs the [UnhobbleX](https://github.com/villevu/UnhobbleX) loader) ([notes](docs/physx.md)) | Verified: Back to the Shop 1-1 and 1-2, Ageia Liquid Lab objective 2 complete |
 | Out of solve hints | Type `frogs` in-game ([all cheats](docs/cheats.md)) | Verified in the code |
+| Fluid labs crawl at 5–8 FPS under Proton | [`dxvk.conf`](dxvk.conf) in the game folder (`d3d9.cachedWriteOnlyBuffers = True`): the fluid renderer reads back its own vertex buffer, which is uncached memory under DXVK ([why](docs/linux-proton.md#slow-fluid-labs-under-proton)) | **Fixed**: Ageia Liquid Lab 200+ FPS (was 5–8) |
+| Fluid physics single-threaded | Threaded collision for the 2.7.5.22 core in the UnhobbleX loader (branch [`cm2-physx275`](https://github.com/jfmherokiller/UnhobbleX/tree/cm2-physx275), [villevu/UnhobbleX#4](https://github.com/villevu/UnhobbleX/issues/4)) | Exact (checked against the serial result); physics thread ~56% → ~15% busy |
 | Running on Linux / Proton | [notes](docs/linux-proton.md) | Works under Proton with DXVK |
 
 ## Quick start
