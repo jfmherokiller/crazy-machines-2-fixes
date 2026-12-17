@@ -44,7 +44,7 @@ UnhobbleX's multithreading hooks don't recognise this core yet (`par: core is no
 
 ## Known broken experiments (from the forums, to re-check)
 
-- **Back to the Shop 1-1**: with the current runtime the C4 blows the truck's wheels off; with 9.13.1220 nothing reaches the touch switch after the force field drops. (This lab also hit the crash described in [addon-crash.md](addon-crash.md).)
+- **Back to the Shop 1-1**: with the current runtime the C4 blows the truck's wheels off; with 9.13.1220 nothing reaches the touch switch after the force field drops. (This lab also crashed on Start because of the bug in [addon-crash.md](addon-crash.md); with that patched it runs, and its physics can now be checked.)
 - **Back to the Shop 1-2**: the paddle wheel misses the second domino.
 - **Ageia Liquid Lab, objective 2**: the crankshaft never connects the pulleys.
 - **World Tour 1-4**: the wagon wheel stops dead instead of rolling down the second ramp.

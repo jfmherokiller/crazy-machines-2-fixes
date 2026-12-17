@@ -82,6 +82,10 @@ Change the displacement byte of each instruction from `C0` to `C4`, so the call 
 
 Side effect: because of this bug, the old add-ons were also calling `CreatePendingElement` (with a garbage argument) every frame. The patch may fix other odd behaviour in those labs too.
 
+## Verified
+
+With the patch applied, Back to the Shop 1-1 (the lab that crashed within seconds of Start every time, with or without parts placed) runs normally after Start. The loader's exception log stays empty for the whole session. Tested under Proton with the PhysX 2.7.5.22 core pinned.
+
 ## Ruled out along the way
 
 - **PhysX version:** the crash is identical with the 2.7.5.22 and 2.7.5.43 cores.
