@@ -29,6 +29,10 @@ Measured in Ageia Liquid Lab 1-2/1-3 with the solution running (RTX 4060 Ti, i7-
 
 Found with the sampling profiler in the UnhobbleX loader branch above (`par_sample.txt` naming `faktum.dll`).
 
+## Crash on quit
+
+Every session ends with an access violation at `faktum.dll+0x21239f` during "Shutting down faktum core", after the plugins are unloaded and the settings saved. The player sees nothing and nothing is lost. With UnhobbleX installed, it means the loader's detach summary is never written. Seen on two systems (CachyOS / proton-cachyos and Ubuntu / GE-Proton, reported by darknetcs). Whether it also happens without the UnhobbleX loader hasn't been checked.
+
 ## Getting a useful crash log
 
 Launch with `PROTON_LOG=1 %command%` (Steam launch options). Wine's `+seh` and `+loaddll` output in `~/steam-18400.log` shows the faulting address with the ELF/PE module it falls in. With UnhobbleX's loader installed, `physx_loader.log` in the game folder also records the exception and registers.

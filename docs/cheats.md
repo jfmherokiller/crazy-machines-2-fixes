@@ -6,7 +6,7 @@
 |---|---|---|
 | `frogs` | The **Solve** hint button stays enabled even when no solve hints are left (game cheat flag `0x2000`; the counter can show `[0]`) | This session |
 | `nokarma1` / `nokarma2` / `nokarma3` | Solves the current chapter with bronze / silver / gold (`CM2MenuMode::SolveCurrentChapter`). Use it on the experiment selection screen | Saved |
-| `gimmeall` | Removes every locked part from the current profile | Saved |
+| `gimmeall` | Removes every locked part from the current profile. Type it from the experiment selection screen: with no profile selected yet it crashes the game (`CM2Game::CheckCheats` reads the profile pointer without a null check; found by darknetcs) | Saved |
 | `moreelements` | Turns on the "more elements" flag (`0x200000`) | This session |
 | `ilovedisco` | Disco mode (`0x400000`) | This session |
 
