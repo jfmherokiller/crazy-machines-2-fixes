@@ -27,7 +27,7 @@ Verified so far, with 2.7.5.22 pinned and the add-on patch applied:
 |---|---|
 | Back to the Shop 1-1 | **Completes** with the author's solution (revealed with hints) |
 | Back to the Shop 1-2 | **Completes** |
-| Ageia Liquid Lab, objective 2 | **Completes**, but slowly: about 8 FPS (1% low 5, 127 ms frames) during the fluid simulation on an i7-14700F, all on the CPU |
+| Ageia Liquid Lab, objective 2 | **Completes**, but slowly: about 8 FPS (1% low 5, 127 ms frames) during the fluid simulation on an i7-14700F, all on the CPU ([screenshot](img/ageia-liquid-lab-fps.png)) |
 
 Other levels have not been checked yet.
 
