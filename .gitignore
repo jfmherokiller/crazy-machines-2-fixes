@@ -1,0 +1,5 @@
+*.dll
+*.exe
+*.msi
+*.dmp
+__pycache__/
